@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>com.user.watchdog</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/usr/bin/python3</string>
+		<string>/Users/YOU/.watchdog/watchdog.py</string>
+		<string>run</string>
+	</array>
+	<key>EnvironmentVariables</key>
+	<dict>
+		<key>PATH</key>
+		<string>/usr/bin:/bin:/usr/sbin:/sbin:/usr/local/bin:/opt/homebrew/bin</string>
+		<key>PYTHONIOENCODING</key>
+		<string>utf-8</string>
+		<key>WATCHDOG_NOTIFY_URL</key>
+		<string>http://127.0.0.1:8080/api/notify</string>
+	</dict>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>KeepAlive</key>
+	<true/>
+	<key>ThrottleInterval</key>
+	<integer>60</integer>
+	<key>StandardOutPath</key>
+	<string>/Users/YOU/.watchdog/watchdog.log</string>
+	<key>StandardErrorPath</key>
+	<string>/Users/YOU/.watchdog/watchdog.log</string>
+	<key>WorkingDirectory</key>
+	<string>/Users/YOU/.watchdog</string>
+</dict>
+</plist>

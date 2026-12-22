@@ -1,0 +1,31 @@
+{
+  "_설명": "지켜볼 프로그램 목록. kind: manual = 꺼지면 알리기만 하고 절대 자동으로 켜지 않는 것 · auto = 꺼져 있으면 start_all.sh 가 켜는 것. pattern = pgrep -f 에 주는 글. start = 홈 폴더에서 돌릴 명령.",
+  "probe_dir": "Desktop",
+  "items": [
+    {
+      "name": "외부 API 연동 서버(8080)",
+      "kind": "manual",
+      "pattern": "tsx src/index.ts"
+    },
+    {
+      "name": "대시보드(5050)",
+      "kind": "auto",
+      "pattern": "hub.py$",
+      "start": "Desktop/hub/restart.sh"
+    },
+    {
+      "name": "채용 공고 모음(5096)",
+      "kind": "auto",
+      "pattern": "job-watch/jobwatch.py run",
+      "start": "Desktop/job-watch/tools/restart.sh run"
+    }
+  ],
+  "health": {
+    "_설명": "재부팅을 권하는 기준 [주의, 재부팅 권함] — null 은 그 단계 없음",
+    "swap": [4, 8],
+    "fse_cpu": [50, 80],
+    "fse_mem": [1, 2],
+    "zombie": [50, null],
+    "days": [30, null]
+  }
+}
